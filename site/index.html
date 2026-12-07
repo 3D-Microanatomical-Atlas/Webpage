@@ -14,12 +14,38 @@
   <div id="nav"></div>
   <script src="assets/js/nav.js"></script>
 
-  <div class="bgimg-1" style="min-height:0">
-    <div class="hero-caption" style="padding:9vh 10% 5vh">
+  <section class="net-hero" id="netHero">
+    <div class="hero-caption">
       <span class="border">Zebrafish Atlas</span>
       <p class="hero-sub">Anatomy &amp; histology across the life span — from 24&nbsp;hpf embryos to 36&nbsp;mpf adults</p>
     </div>
-  </div>
+    <button class="net-pause" id="netPause" type="button" aria-label="Pause animation" title="Pause animation" hidden></button>
+  </section>
+  <script src="assets/js/network.js"></script>
+  <script>
+    // Interactive network behind the hero (assets/js/network.js, no dependencies).
+    // Under the system's reduced-motion setting it is drawn still and the pause button stays hidden.
+    (function () {
+      if (!window.NetworkBackground) return;
+      var net = NetworkBackground.mount(document.getElementById("netHero"), {
+        count: 100, linkDistance: 150, linkOpacity: 0.4, speed: 1.5,
+        grabDistance: 200, grabOpacity: 0.8, hover: true, click: true
+      });
+      var btn = document.getElementById("netPause");
+      var PAUSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+      var PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+      function sync() {
+        if (net.isStill()) { btn.hidden = true; return; }
+        var p = net.isPaused();
+        btn.hidden = false;
+        btn.innerHTML = p ? PLAY : PAUSE;
+        btn.setAttribute("aria-label", p ? "Resume animation" : "Pause animation");
+        btn.title = p ? "Resume animation" : "Pause animation";
+      }
+      btn.addEventListener("click", function (e) { e.stopPropagation(); net.toggle(); sync(); });
+      sync();
+    })();
+  </script>
 
   <div class="page-wrap">
     <div class="feature">

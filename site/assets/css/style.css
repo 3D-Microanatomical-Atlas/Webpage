@@ -106,6 +106,28 @@ h3 { letter-spacing: 4px; text-transform: uppercase; font: 15px "Lato", sans-ser
 }
 .hero-sub { margin-top: 40px; color: #ddd; letter-spacing: 3px; }
 
+/* home page hero with the interactive network (assets/js/network.js) */
+.net-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 46vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 80% 62%, rgba(150,190,230,.32), transparent 46%),
+    linear-gradient(160deg, #1E407C 0%, #001E44 72%);
+}
+.net-hero .hero-caption { z-index: 1; padding: 9vh 10% 7vh; pointer-events: none; }
+.net-pause {
+  position: absolute; z-index: 2; left: 16px; bottom: 14px;
+  width: 40px; height: 40px; border-radius: 8px;
+  border: 1.5px solid rgba(255,255,255,.8); background: rgba(0,0,0,.2); color: #fff;
+  display: grid; place-items: center; cursor: pointer;
+}
+.net-pause[hidden] { display: none; }
+.net-pause:hover { background: rgba(255,255,255,.14); }
+.net-pause:focus-visible { outline: 3px solid #96BEE6; outline-offset: 2px; }
+
 /* ---------- content ---------- */
 .page-wrap { max-width: 1200px; margin: 0 auto; padding: 30px 4%; }
 .section-title { text-align: center; margin: 30px 0 10px; }
